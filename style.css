@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@font-face {
+    font-family: "Google Sans";
+    src: url("./Google_Sans/GoogleSans-VariableFont_GRAD\,opsz\,wght.ttf");
+    font-weight: 100 900;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 32px;
+    font-family: "Google Sans", sans-serif;
+    background-color: black;
+    color: white;
+    border-radius: 60px;
+}
