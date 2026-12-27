@@ -26,3 +26,34 @@ VANTA.FOG({
     mouseControls: false,
     touchControls: false
 });
+
+const cards = document.querySelectorAll(".card");
+
+let currentIndex = 0;
+
+function updateSelection() {
+    cards.forEach((card, i) => {
+        const isActive = i === currentIndex;
+        card.classList.toggle("active", isActive);
+
+        gsap.to(card, {
+            scale: isActive ? 1.08 : 0.96,
+            y: isActive ? -8 : 0,
+            opacity: isActive ? 1 : 0.55,
+            duration: 0.35,
+            ease: "back.out(1.7)"
+        });
+    });
+}
+
+updateSelection();
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") {
+        currentIndex = (currentIndex + 1) % cards.length;
+        updateSelection();
+    } else if (e.key === "ArrowLeft") {
+        currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+        updateSelection();
+    }
+});
