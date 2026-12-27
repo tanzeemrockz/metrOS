@@ -37,11 +37,12 @@ function updateSelection() {
         card.classList.toggle("active", isActive);
 
         gsap.to(card, {
-            scale: isActive ? 1.08 : 0.96,
-            y: isActive ? -8 : 0,
-            opacity: isActive ? 1 : 0.55,
-            duration: 0.35,
-            ease: "back.out(1.7)"
+        scale: isActive ? 1.06 : 0.96,
+        y: isActive ? -4 : 0,
+        opacity: isActive ? 1 : 0.5,
+        duration: 0.14,
+        ease: "expo.out",
+        overwrite: "auto",
         });
     });
 }
