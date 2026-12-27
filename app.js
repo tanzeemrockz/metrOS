@@ -13,3 +13,14 @@ function updateClock() {
 updateClock();
 
 setInterval(updateClock, 1000)
+
+VANTA.WAVES({
+    el: '#vanta-bg',
+    color: 0x162527,
+    shininess: 35,
+    waveHeight: 15,
+    waveSpeed: 0.6,
+    zoom: 0.85,
+    mouseControls: false,
+    touchControls: false
+});

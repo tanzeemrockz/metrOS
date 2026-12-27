@@ -1,5 +1,5 @@
 {
-  "name": "metros",
+  "name": "metrOS",
   "version": "1.0.0",
   "main": "main.js",
   "scripts": {
@@ -10,6 +10,9 @@
   },
   "dependencies": {
     "@tailwindcss/cli": "^4.3.5",
-    "tailwindcss": "^4.3.5"
+    "gsap": "^3.15.1",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.134.0",
+    "vanta": "^0.5.24"
   }
 }

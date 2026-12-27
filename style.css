@@ -1,18 +1,82 @@
-@import "tailwindcss";
-
 @font-face {
     font-family: "Google Sans";
     src: url("./Google_Sans/GoogleSans-VariableFont_GRAD\,opsz\,wght.ttf");
     font-weight: 100 900;
 }
 
+@font-face {
+    font-family: "Harry";
+    src: url("./Grenze_Gotisch/GrenzeGotisch-VariableFont_wght.ttf");
+    font-weight: 100 900;
+}
+
+@font-face {
+    font-family: "WSerif";
+    src: url("./Playfair_Display/PlayfairDisplay-VariableFont_wght.ttf");
+    font-weight: 100 900;
+}
+
+@font-face {
+    font-family: "Lora";
+    src: url("./Lora/Lora-VariableFont_wght.ttf");
+    font-weight: 100 900;
+}
+
+body {
+    margin: 0;
+    font-family: "Google Sans", sans-serif;
+    height: 100vh;
+    /*background: radial-gradient(circle at top, #254e4c, #162527 70%);*/
+    color: white;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+}
+
+.game-row {
+    display: flex;
+    gap: 24px;
+    padding: 48px 32px;
+}
+
+.card {
+    /*width: 280px;
+    height: 180px;
+    padding: 28px;*/
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    padding: 32px;
+    border-radius: 28px;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    border: 2px solid rgba(255, 255, 255, 0.08); 
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.card.active {
+    transform: scale(1.09);
+    border-color: rgba(255, 255, 255, 1)
+}
+
 header {
+    margin-top: 20px;
+    margin-left:12px;
+    margin-right: 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 28px 32px;
+    padding: 20px 32px;
     font-family: "Google Sans", sans-serif;
-    background-color: black;
-    color: white;
+    background: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.45);
     border-radius: 60px;
+    font-weight: 500;
+}
+
+#vanta-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
 }
