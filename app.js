@@ -27,6 +27,14 @@ VANTA.FOG({
     touchControls: false
 });
 
+const clickSfx = new Audio("./sounds/ux/click/default.wav");
+clickSfx.volume = 0.4;
+
+function playTick() {
+  clickSfx.currentTime = 0;
+  clickSfx.play();
+}
+
 const cards = document.querySelectorAll(".card");
 
 let currentIndex = 0;
@@ -53,8 +61,10 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight") {
         currentIndex = (currentIndex + 1) % cards.length;
         updateSelection();
+        playTick();
     } else if (e.key === "ArrowLeft") {
         currentIndex = (currentIndex - 1 + cards.length) % cards.length;
         updateSelection();
+        playTick();
     }
 });
