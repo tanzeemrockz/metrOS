@@ -1,6 +1,19 @@
+:root {
+    --bg-base: #070d0f;
+    --surface: rgba(255, 255, 255, 0.06);
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --accent: #ffffff;
+    --text-primary: #ffffff;
+    --text-muted: rgba(255, 255, 255, 0.65);
+    --radius-card: 20px;
+    --radius-pill: 999px;
+    --safe-x: 48px;
+    --safe-y: 28px;
+}
+
 @font-face {
     font-family: "Google Sans";
-    src: url("./system/UI/fonts/Google_Sans/GoogleSans-VariableFont_GRAD\,opsz\,wght.ttf");
+    src: url("./system/UI/fonts/Google_Sans/GoogleSans-VariableFont_GRAD,opsz,wght.ttf");
     font-weight: 100 900;
 }
 
@@ -26,12 +39,29 @@ body {
     margin: 0;
     font-family: "Google Sans", sans-serif;
     height: 100vh;
-    /*background: radial-gradient(circle at top, #254e4c, #162527 70%);*/
-    color: white;
+    user-select: none;
+    color: var(--text-primary);
     display: flex;
     flex-direction: column;
     overflow: hidden;
 
+}
+
+#clock-header {
+    font-variant-numeric: tabular-nums;
+}
+
+.card h2,
+.card p {
+    margin: 0;
+}
+
+.card p {
+    margin-top: 6px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .app-row {
