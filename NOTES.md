@@ -16,9 +16,10 @@
   - Snappy GSAP arrow-key navigation (`←` / `→`, `0.14s`, `expo.out`).
   - Local UI click SFX (`./system/sounds/ux/click/default.wav`).
 
-## Planned / In Progress
 - **Dynamic Cover Images & Card Sizing:**
-  - Read `cover` (e.g. `opengraphimage.png`) and `dimensions` (`{ width, height }`) from `app.json` to render crisp cards matching each app's aspect ratio.
+  - Reads `cover` (e.g. `opengraphimage.png`) and `dimensions` (`{ width, height }`) from `app.json` to render crisp cards matching each app's aspect ratio.
+
+## Planned / In Progress
 - **Game / App Launching (IPC):**
   - Pressing `Enter` launches the app's `exec` (e.g. Godot export), hides/pauses `metrOS`, and restores `metrOS` on exit.
 - **Manual App Import:**
@@ -27,6 +28,10 @@
   - Clean floating bar with `metroWand` connected status, Wi-Fi, Audio, and Clock.
 - **System Controls:**
   - Display output switching (**Projector / HDMI**), Audio, Wi-Fi, Power (Sleep / Reboot / Shutdown).
+- **Customizable Wallpapers & Themes:**
+  - Configurable under the **Settings** menu (switch color palettes, fog/wave colors, or custom background wallpapers).
+- **Subtitle Truncation (`...`):**
+  - Automatically shorten overly long app subtitles with an ellipsis (`...`) so cards stay clean and uniform.
 - **`metroLink` Integration:**
   - Live status & spell/controller coordination with `metroWand` and the left-hand controller.
 - **Raspberry Pi Kiosk Boot:**

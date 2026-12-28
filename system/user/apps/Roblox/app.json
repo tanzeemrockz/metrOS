@@ -1,5 +1,8 @@
 {
     "title": "Roblox",
     "subtitle": "Reimagining the way people come together",
-    "exec": ""
+    "exec": "",
+    "cover": "opengraphimage.png",
+    "dimensions": { "width": 380, "height": 200 },
+    "logo": "logo.png"
 }

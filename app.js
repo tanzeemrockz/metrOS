@@ -67,7 +67,20 @@ async function loadApps() {
         card.className = "card";
         card.innerHTML = `<h2>${app.title}</h2><p>${app.subtitle}</p>`;
 
+
         appRow.appendChild(card);
+
+        if (app.dimensions) {
+            card.style.width = `${app.dimensions.width}px`;
+            card.style.height = `${app.dimensions.height}px`
+        }
+
+        if (app.cover) {
+            const coverPath = `./system/user/apps/${app.id}/${app.cover}`;
+            card.style.backgroundImage = `linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.1)), url("${coverPath}")`;
+            card.style.backgroundSize = "cover";
+            card.style.backgroundPosition = "center";
+        }
     })
 
     cards = document.querySelectorAll(".card");
