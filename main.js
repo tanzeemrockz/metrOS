@@ -16,6 +16,14 @@ function scanApps() {
         const data = JSON.parse(fs.readFileSync(manifest, "utf-8"));
         return { id: entry.name, ...data };
     }).filter(Boolean);
+
+    try {
+        const data = JSON.parse(fs.readFileSync(manifest, "utf-8"));
+        return { id: entry.name, ...data };
+    } catch (err) {
+        console.error(`Invalid app.json in ${entry.name}: `, err.message);
+        return null;
+    }
 }
 
 ipcMain.handle("get-apps", () => scanApps());
@@ -38,10 +46,16 @@ function createWindow() {
         width: 1280,
         height: 720,
         fullscreen: true,
+        backgroundColor: "#070d0f",
+        show: false,
         autoHideMenuBar: true,
         webPreferences: {
             preload: path.join(__dirname, "preload.js"),
         }
+    });
+
+    mainWindow.once("ready-to-show", () => {
+        mainWindow.show();
     });
 
     mainWindow.loadFile("index.html");

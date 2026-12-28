@@ -10,30 +10,37 @@
   - `main.js` scans `system/user/apps/` on startup via `ipcMain.handle("get-apps")`.
   - No hardcoded apps in `index.html`.
 - **PS4-Inspired UI (`index.html`, `style.css`, `app.js`):**
-  - Local offline fonts (`Google Sans`, `Grenze Gotisch`, `Playfair Display`, `Lora`).
+  - Local offline fonts (`Google Sans`, `Grenze Gotisch`, `Playfair Display`, `Lora`) in `system/UI/fonts/`.
   - Live 24-hour clock (`#clock-header`).
   - `VANTA.FOG` animated teal WebGL background (with `three@0.134.0`).
   - Snappy GSAP arrow-key navigation (`←` / `→`, `0.14s`, `expo.out`).
-  - Local UI click SFX (`./system/sounds/ux/click/default.wav`).
-
+  - Local UI click SFX (`./system/sounds/ux/click/default.wav`; `modern`, `sci-fi`, `tonal` also included).
 - **Dynamic Cover Images & Card Sizing:**
   - Reads `cover` (e.g. `opengraphimage.png`) and `dimensions` (`{ width, height }`) from `app.json` to render crisp cards matching each app's aspect ratio.
-
 - **Game / App Launching (IPC):**
   - Pressing `Enter` launches the app's `exec` via `child_process.spawn`, hides `metrOS`, and restores/focuses `metrOS` on exit.
 
-## Planned / In Progress
-- **Manual App Import:**
-  - File picker / UI flow so users can add apps without editing folders manually.
-- **Floating PS4 Top Bar & Status Icons:**
-  - Clean floating bar with `metroWand` connected status, Wi-Fi, Audio, and Clock.
-- **System Controls:**
-  - Display output switching (**Projector / HDMI**), Audio, Wi-Fi, Power (Sleep / Reboot / Shutdown).
-- **Customizable Wallpapers & Themes:**
-  - Configurable under the **Settings** menu (switch color palettes, fog/wave colors, or custom background wallpapers).
-- **Subtitle Truncation (`...`):**
-  - Automatically shorten overly long app subtitles with an ellipsis (`...`) so cards stay clean and uniform.
-- **`metroLink` Integration:**
-  - Live status & spell/controller coordination with `metroWand` and the left-hand controller.
-- **Raspberry Pi Kiosk Boot:**
-  - Raspberry Pi OS Lite + auto-login directly into fullscreen `metrOS`.
+## Planned / Master Roadmap
+- **PS4 Orbis OS Audit Added:** Function Area + Content Area split, Game Info Panel (`↓`), Quick Menu sidebar (`Q` / `Home`), Folders (2×2 preview), Library tile (far right), Notifications Center, per-game ambient music, Storage & Devices settings, and optional Capture Gallery. (Skipping PSN/Trophies/Store/Party Chat.)
+- **Phase 1 — Foundation Polish:**
+  - Fix escaped commas in font URLs, add `backgroundColor: "#070d0f"` + `ready-to-show` (eliminate white startup flash), CSS `:root` theme tokens, safe `try/catch` in `scanApps()`, subtitle truncation (`...`), `Roblox`/missing-cover gradient + monogram fallback, `tabular-nums` clock, `user-select: none`.
+- **Phase 2 — PS4 Home Layout:**
+  - Floating top utility bar (logo, `metroWand` pill, Wi-Fi, Volume, Display, Settings, Power, Clock).
+  - Dynamic Hero Stage (debounced `0.4s` backdrop crossfade, `logo` support, metadata chips, `START` pill).
+  - Bottom contextual hint bar (dynamic Keyboard vs. Gamepad glyphs).
+  - Horizontal rail auto-scroll, `↑/↓` navigation to top bar, and `+ Add App` tile.
+- **Phase 3 — Unified Input & Audio:**
+  - Gamepad API support (D-pad + Left Stick radial deadzone `0.25` + `350ms/120ms` repeat delay).
+  - Distinct SFX slots (`navigate`, `confirm`, `back`, `error`, `launch`, `boot`) + sound pack switcher (`default`, `modern`, `sci-fi`, `tonal`).
+  - Auto-hiding mouse cursor (`cursor: none` after `2–3s` idle).
+- **Phase 4 — Settings & Personalization (`system/config/settings.json`):**
+  - Preset themes & customizable wallpapers (Vanta Fog presets, image picker + dim/blur slider).
+  - Clock `12h/24h`, Reduced Motion mode, Overscan Safe Area slider (`0%–10%`), Audio/Display controls.
+- **Phase 5 — Library Management:**
+  - Manual **Add App** native file picker + `app.json` generator.
+  - **App Options** menu (Launch, Pin, Edit, Reveal Folder, Remove with confirmation).
+  - `lastPlayed` / `playtime` tracking in `system/user/data/library.json`, launch loading transition, and error toasts.
+- **Phase 6 — Ecosystem & Raspberry Pi Kiosk Boot:**
+  - `metroLink` status bridge (`metroWand` connected/battery pill + toast notifications).
+  - Linux/Pi controls (`nmcli` Wi-Fi, ALSA/PipeWire audio, **Projector / HDMI** switch, Reboot/Shutdown).
+  - Idle dim/screensaver, pause `VANTA.FOG` while apps run, Raspberry Pi OS Lite kiosk auto-boot + boot splash.
