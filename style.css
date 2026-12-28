@@ -34,7 +34,7 @@ body {
 
 }
 
-.game-row {
+.app-row {
     display: flex;
     gap: 24px;
     padding: 48px 32px;

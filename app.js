@@ -35,27 +35,47 @@ function playTick() {
   clickSfx.play();
 }
 
-const cards = document.querySelectorAll(".card");
+const appRow = document.querySelector(".app-row");
 
+let cards = [];
 let currentIndex = 0;
 
 function updateSelection() {
     cards.forEach((card, i) => {
         const isActive = i === currentIndex;
-        card.classList.toggle("active", isActive);
 
+        card.classList.toggle("active", isActive);
         gsap.to(card, {
-        scale: isActive ? 1.06 : 0.96,
-        y: isActive ? -4 : 0,
-        opacity: isActive ? 1 : 0.5,
-        duration: 0.14,
-        ease: "expo.out",
-        overwrite: "auto",
+            scale: isActive ? 1.06 : 0.96,
+            y: isActive ? -4 : 0,
+            opacity: isActive ? 1 : 0.5,
+            duration: 0.14,
+            ease: "expo.out",
+            overwrite: "auto"
         });
     });
 }
 
-updateSelection();
+async function loadApps() {
+    const apps = await window.metrOS.getApps();
+
+    appRow.innerHTML = "";
+
+    apps.forEach((app) => {
+        const card = document.createElement("div");
+
+        card.className = "card";
+        card.innerHTML = `<h2>${app.title}</h2><p>${app.subtitle}</p>`;
+
+        appRow.appendChild(card);
+    })
+
+    cards = document.querySelectorAll(".card");
+
+    if (cards.length > 0) updateSelection();
+}
+
+loadApps();
 
 document.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight") {
