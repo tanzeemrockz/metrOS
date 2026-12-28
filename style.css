@@ -1,24 +1,24 @@
 @font-face {
     font-family: "Google Sans";
-    src: url("./Google_Sans/GoogleSans-VariableFont_GRAD\,opsz\,wght.ttf");
+    src: url("./system/UI/fonts/Google_Sans/GoogleSans-VariableFont_GRAD\,opsz\,wght.ttf");
     font-weight: 100 900;
 }
 
 @font-face {
     font-family: "Harry";
-    src: url("./Grenze_Gotisch/GrenzeGotisch-VariableFont_wght.ttf");
+    src: url("./system/UI/fonts/Grenze_Gotisch/GrenzeGotisch-VariableFont_wght.ttf");
     font-weight: 100 900;
 }
 
 @font-face {
     font-family: "WSerif";
-    src: url("./Playfair_Display/PlayfairDisplay-VariableFont_wght.ttf");
+    src: url("./system/UI/fonts/Playfair_Display/PlayfairDisplay-VariableFont_wght.ttf");
     font-weight: 100 900;
 }
 
 @font-face {
     font-family: "Lora";
-    src: url("./Lora/Lora-VariableFont_wght.ttf");
+    src: url("./system/UI/fonts/Lora/Lora-VariableFont_wght.ttf");
     font-weight: 100 900;
 }
 
