@@ -38,6 +38,7 @@ function playTick() {
 const appRow = document.querySelector(".app-row");
 
 let cards = [];
+let appList = [];
 let currentIndex = 0;
 
 function updateSelection() {
@@ -58,6 +59,7 @@ function updateSelection() {
 
 async function loadApps() {
     const apps = await window.metrOS.getApps();
+    appList = apps;
 
     appRow.innerHTML = "";
 
@@ -99,5 +101,8 @@ document.addEventListener("keydown", (e) => {
         currentIndex = (currentIndex - 1 + cards.length) % cards.length;
         updateSelection();
         playTick();
+    } else if (e.key === "Enter" && appList[currentIndex]?.exec) {
+        playTick();
+        window.metrOS.launchApp(appList[currentIndex].exec);
     }
 });

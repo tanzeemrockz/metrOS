@@ -1,4 +1,5 @@
 const { app, BrowserWindow, ipcMain } = require("electron");
+const { spawn } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 
@@ -19,8 +20,21 @@ function scanApps() {
 
 ipcMain.handle("get-apps", () => scanApps());
 
+let mainWindow;
+
+ipcMain.handle("launch-app", (_event, execPath) => {
+    if (!execPath) return;
+
+    mainWindow.hide();
+    const child = spawn(execPath, [], { shell: true });
+    child.on("close", () => {
+        mainWindow.show();
+        mainWindow.focus();
+    });
+});
+
 function createWindow() {
-    const window = new BrowserWindow({
+    mainWindow = new BrowserWindow({
         width: 1280,
         height: 720,
         fullscreen: true,
@@ -30,7 +44,7 @@ function createWindow() {
         }
     });
 
-    window.loadFile("index.html");
+    mainWindow.loadFile("index.html");
 }
 
 app.whenReady().then(createWindow);

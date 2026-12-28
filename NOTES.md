@@ -19,9 +19,10 @@
 - **Dynamic Cover Images & Card Sizing:**
   - Reads `cover` (e.g. `opengraphimage.png`) and `dimensions` (`{ width, height }`) from `app.json` to render crisp cards matching each app's aspect ratio.
 
-## Planned / In Progress
 - **Game / App Launching (IPC):**
-  - Pressing `Enter` launches the app's `exec` (e.g. Godot export), hides/pauses `metrOS`, and restores `metrOS` on exit.
+  - Pressing `Enter` launches the app's `exec` via `child_process.spawn`, hides `metrOS`, and restores/focuses `metrOS` on exit.
+
+## Planned / In Progress
 - **Manual App Import:**
   - File picker / UI flow so users can add apps without editing folders manually.
 - **Floating PS4 Top Bar & Status Icons:**
