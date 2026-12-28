@@ -27,7 +27,7 @@ VANTA.FOG({
     touchControls: false
 });
 
-const clickSfx = new Audio("./sounds/ux/click/default.wav");
+const clickSfx = new Audio("./system/sounds/ux/click/default.wav");
 clickSfx.volume = 0.4;
 
 function playTick() {
