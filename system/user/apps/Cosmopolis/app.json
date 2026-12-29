@@ -1,7 +1,7 @@
 {
     "title": "Cosmopolis",
     "subtitle": "Wizard Adventure",
-    "exec": "notepad.exe",
+    "exec": "\"C:\\Users\\imoha\\Downloads\\Godot_v4.8-stable_win64.exe\\Godot_v4.8-stable_win64_console.exe\" --path \"C:\\Users\\imoha\\OneDrive\\Desktop\\codE\\cosmopolis\"",
     "cover": "opengraphimage.png",
     "dimensions": { "width": 380, "height": 200 },
     "logo": "logo.jpg"
