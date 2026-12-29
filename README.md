@@ -13,7 +13,7 @@ Built in HTML, CSS, JavaScript, & Electron by `tanzeemrockz`
 * Animated wavy background
 * Snappy navigation using GSAP
 * Navigation sounds
-* App launching with the `exec` dict in `app.json` (the app config file)
+* App launching with the `exec` field in `app.json` (the app config file)
 * A clock on the top bar
 
 ## Stack
@@ -71,7 +71,7 @@ We have a LONG way to go for metrOS. Some of the planned features are:
 * A customisable home screen
 * Menus
 * Custom themes 
-* CUstom wallpapers
+* Custom wallpapers
 * An app store
 * Automatic app config
 **+ much more...**
