@@ -55,6 +55,19 @@ function updateSelection() {
             overwrite: "auto"
         });
     });
+
+    const activeCard = cards[currentIndex];
+
+    if (activeCard) {
+        const targetX = Math.min(0, -(activeCard.offsetLeft - 32));
+
+        gsap.to(appRow, {
+            x: targetX,
+            duration: 0.25,
+            ease: "power3.out",
+            overwrite: "auto"
+        });
+    }
 }
 
 function applyFallbackArt(card, title) {
