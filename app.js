@@ -40,6 +40,7 @@ const appRow = document.querySelector(".app-row");
 let cards = [];
 let appList = [];
 let currentIndex = 0;
+let scrollX = 0;
 
 function updateSelection() {
     cards.forEach((card, i) => {
@@ -59,10 +60,19 @@ function updateSelection() {
     const activeCard = cards[currentIndex];
 
     if (activeCard) {
-        const targetX = Math.min(0, -(activeCard.offsetLeft - 32));
+        const viewLeft = -scrollX;
+        const viewRight = viewLeft + window.innerWidth - 32;
+        const cardLeft = activeCard.offsetLeft;
+        const cardRight = cardLeft + activeCard.offsetWidth;
+
+        if (cardRight > viewRight) {
+            scrollX = -(cardRight - window.innerWidth + 48);
+        } else if (cardLeft < viewLeft + 32) {
+            scrollX = Math.min(0, -(cardLeft - 32));
+        }
 
         gsap.to(appRow, {
-            x: targetX,
+            x: scrollX,
             duration: 0.25,
             ease: "power3.out",
             overwrite: "auto"
