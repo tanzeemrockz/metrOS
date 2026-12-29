@@ -3,10 +3,12 @@
   "version": "1.0.0",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "dist": "electron-builder"
   },
   "devDependencies": {
-    "electron": "^45.8.2"
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
   },
   "dependencies": {
     "@tailwindcss/cli": "^4.3.5",
@@ -14,5 +16,21 @@
     "tailwindcss": "^4.3.5",
     "three": "^0.134.0",
     "vanta": "^0.5.24"
+  },
+  "build": {
+  "appId": "dev.cyberslayercorpz.metros",
+  "productName": "metrOS",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "style.css",
+      "app.js",
+      "system/**/*",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": "portable"
+    }
   }
 }
