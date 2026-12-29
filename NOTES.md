@@ -25,6 +25,7 @@
 - **Phase 1 — Foundation Polish:**
   - Fix escaped commas in font URLs, add `backgroundColor: "#070d0f"` + `ready-to-show` (eliminate white startup flash), CSS `:root` theme tokens, safe `try/catch` in `scanApps()`, subtitle truncation (`...`), `Roblox`/missing-cover gradient + monogram fallback, `tabular-nums` clock, `user-select: none`.
 - **Phase 2 — PS4 Home Layout:**
+  - Horizontal rail uses `flex-shrink: 0` so cards **never squish** — they keep their real `app.json` width and scroll smoothly right/left with GSAP.
   - Floating top utility bar (logo, `metroWand` pill, Wi-Fi, Volume, Display, Settings, Power, Clock).
   - Dynamic Hero Stage (debounced `0.4s` backdrop crossfade, `logo` support, metadata chips, `START` pill).
   - Bottom contextual hint bar (dynamic Keyboard vs. Gamepad glyphs).
