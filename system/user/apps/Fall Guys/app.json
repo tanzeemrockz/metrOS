@@ -1,0 +1,8 @@
+{
+    "title": "Fall Guys",
+    "subtitle": "All in one",
+    "exec": "notepad.exe",
+    "cover": "",
+    "dimensions": { "width": 380, "height": 200 },
+    "logo": "logo.jpg"
+}

@@ -83,6 +83,19 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-monogram {
+    position: absolute;
+    top: 12px;
+    right: 22px;
+    font-weight: 800;
+    font-size: 96px;
+    color: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+    line-height: 1;
 }
 
 .card.active {

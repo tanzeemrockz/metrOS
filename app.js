@@ -57,6 +57,18 @@ function updateSelection() {
     });
 }
 
+function applyFallbackArt(card, title) {
+    const initial = (title || "?").charAt(0).toUpperCase();
+    const badge = document.createElement("div");
+
+    card.style.backgroundImage = "linear-gradient(135deg, rgba(59, 141, 138, 0.45), rgba(13, 27, 30, 0.95))";
+
+    badge.className = "card-monogram";
+    badge.textContent = initial;
+
+    card.appendChild(badge);
+}
+
 async function loadApps() {
     const apps = await window.metrOS.getApps();
     appList = apps;
@@ -79,9 +91,18 @@ async function loadApps() {
 
         if (app.cover) {
             const coverPath = `./system/user/apps/${app.id}/${app.cover}`;
-            card.style.backgroundImage = `linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.1)), url("${coverPath}")`;
-            card.style.backgroundSize = "cover";
-            card.style.backgroundPosition = "center";
+            const probe = new Image();
+
+            probe.onload = () => {
+                card.style.backgroundImage = `linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.15)), url("${coverPath}")`;
+                card.style.backgroundSize = "cover";
+                card.style.backgroundPosition = "center";
+            };
+
+            probe.onerror = () => applyFallbackArt(card, app.title);
+            probe.src = coverPath;   
+        } else {
+            applyFallbackArt(card, app.title);
         }
     })
 
