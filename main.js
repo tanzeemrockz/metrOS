@@ -30,11 +30,41 @@ ipcMain.handle("get-apps", () => scanApps());
 
 let mainWindow;
 
-ipcMain.handle("launch-app", (_event, execPath) => {
-    if (!execPath) return;
+ipcMain.handle("launch-app", (_event, appConfig) => {
+    if (!appConfig) return;
+
+    if (appConfig.type === "web" && appConfig.url) {
+        mainWindow.hide();
+
+        const webWin = new BrowserWindow({
+            width: 1280,
+            height: 720,
+            fullscreen: true,
+            autoHideMenuBar: true,
+            backgroundColor: "#000000"
+        });
+
+        webWin.webContents.on("before-input-event", (_e, input) => {
+            if (input.key === "Escape") webWin.close();
+        });
+
+        webWin.on("closed", () => {
+            mainWindow.show();
+            mainWindow.focus();
+        });
+
+        const opts = appConfig.userAgent ? { userAgent: appConfig.userAgent } : {};
+
+        webWin.loadURL(appConfig.url, opts);
+        return;
+    }
+
+    if (!appConfig.exec) return;
 
     mainWindow.hide();
-    const child = spawn(execPath, [], { shell: true });
+
+    const child = spawn(appConfig.exec, appConfig.args || [], { shell: true });
+
     child.on("close", () => {
         mainWindow.show();
         mainWindow.focus();

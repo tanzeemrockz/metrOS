@@ -18,8 +18,11 @@
     "vanta": "^0.5.24"
   },
   "build": {
-  "appId": "dev.cyberslayercorpz.metros",
-  "productName": "metrOS",
+    "appId": "dev.cyberslayercorpz.metros",
+    "productName": "metrOS",
+    "directories": {
+      "output": "C:/Users/imoha/metrOS-dist"
+    },
     "files": [
       "main.js",
       "preload.js",

@@ -1,8 +1,10 @@
 {
     "title": "YouTube",
     "subtitle": "Watch videos",
-    "exec": "notepad.exe",
+    "type": "web",
     "cover": "",
+    "url": "https://youtube.com/tv",
+    "userAgent": "Mozilla/5.0 (SMART-TV; LINUX; Tizen 6.0) AppleWebKit/538.1 (KHTML, like Gecko) Version/6.0 TV Safari/538.1",
     "dimensions": { "width": 380, "height": 200 },
     "logo": "logo.jpg"
 }

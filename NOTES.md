@@ -21,6 +21,14 @@
   - Pressing `Enter` launches the app's `exec` via `child_process.spawn`, hides `metrOS`, and restores/focuses `metrOS` on exit.
 
 ## Planned / Master Roadmap
+- **v0.2-dev — Dual App Runner (`main.js`):**
+  - Keep launching inside `metrOS/main.js` (no separate daemon).
+  - `"type": "native"` (default): `spawn(exec, args)` + hide/restore `metrOS`.
+  - `"type": "web"`: fullscreen child `BrowserWindow` with `url` + optional `userAgent` (`Esc` closes back to rail). First target: **YouTube TV** (`youtube.com/tv` + Tizen UA).
+  - DRM streaming (**Netflix**, **Amazon Prime**): launch via system Chrome/Chromium `--kiosk --app=<url>` as `"type": "native"` for Widevine DRM support.
+- **v0.3 — `metroHub` App Store:**
+  - Static curated `store.json` hosted on GitHub Pages or Vercel (\$0, zero backend).
+  - Web apps install by downloading `app.json` + cover into `system/user/apps/<id>/`; native apps (Jellyfin, Kodi, RetroArch, Moonlight) run their installer and write `app.json`.
 - **PS4 Orbis OS Audit Added:** Function Area + Content Area split, Game Info Panel (`↓`), Quick Menu sidebar (`Q` / `Home`), Folders (2×2 preview), Library tile (far right), Notifications Center, per-game ambient music, Storage & Devices settings, and optional Capture Gallery. (Skipping PSN/Trophies/Store/Party Chat.)
 - **Phase 1 — Foundation Polish:**
   - Fix escaped commas in font URLs, add `backgroundColor: "#070d0f"` + `ready-to-show` (eliminate white startup flash), CSS `:root` theme tokens, safe `try/catch` in `scanApps()`, subtitle truncation (`...`), `Roblox`/missing-cover gradient + monogram fallback, `tabular-nums` clock, `user-select: none`.

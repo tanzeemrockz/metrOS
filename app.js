@@ -145,8 +145,12 @@ document.addEventListener("keydown", (e) => {
         currentIndex = (currentIndex - 1 + cards.length) % cards.length;
         updateSelection();
         playTick();
-    } else if (e.key === "Enter" && appList[currentIndex]?.exec) {
-        playTick();
-        window.metrOS.launchApp(appList[currentIndex].exec);
+    } else if (e.key === "Enter" && appList[currentIndex]) {
+        const selected = appList[currentIndex];
+
+        if (selected.exec || (selected.type === "web" && selected.url)) {    
+            playTick();
+            window.metrOS.launchApp(selected);
+        }
     }
 });
